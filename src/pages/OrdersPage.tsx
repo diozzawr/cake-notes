@@ -98,21 +98,18 @@ export function OrdersPage({
           <h1 id="orders-title" className="page__title">
             Заказы
           </h1>
-          <p className="page__lead">
-            Ближайшие выдачи — сверху. Статус меняется в один тап.
-          </p>
+          <span
+            className="orders-count"
+            aria-label={`Всего заказов: ${orders.length}`}
+          >
+            {orders.length}
+          </span>
         </div>
-        <span
-          className="orders-count"
-          aria-label={`Всего заказов: ${orders.length}`}
-        >
-          {orders.length}
-        </span>
-      </header>
 
-      <button type="button" className="orders-add" onClick={openCreateForm}>
-        + Новый заказ
-      </button>
+        <button type="button" className="orders-add" onClick={openCreateForm}>
+          + Новый заказ
+        </button>
+      </header>
 
       <div className="orders-controls">
         <div className="orders-search">

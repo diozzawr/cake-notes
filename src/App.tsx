@@ -45,18 +45,10 @@ function App() {
       <header className="app-header">
         <div className="brand">
           <span className="brand__mark" aria-hidden="true">
-            <Cake size={24} strokeWidth={2.1} />
+            <Cake size={17} strokeWidth={2.2} />
           </span>
-          <div className="brand__text">
-            <p className="brand__eyebrow">Домашние торты</p>
-            <p className="brand__name">Cake Notes</p>
-          </div>
+          <span className="brand__name">Cake Notes</span>
         </div>
-
-        <span className="local-pill">
-          <span className="local-pill__dot" aria-hidden="true" />
-          На устройстве
-        </span>
       </header>
 
       <main className="app-main">

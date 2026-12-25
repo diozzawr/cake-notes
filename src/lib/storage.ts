@@ -36,15 +36,13 @@ export function createDefaultData(): CakeNotesData {
   }
 }
 
-/** При первом запуске или пустом списке добавляет два стартовых заказа. */
-function withStarterOrdersIfEmpty(data: CakeNotesData): CakeNotesData {
-  if (data.orders.length > 0) {
-    return data
-  }
-
+/** Пустые данные без стартовых заказов — для уже существующего ключа. */
+function createEmptyData(): CakeNotesData {
   return {
-    ...data,
-    orders: createStarterOrders(),
+    version: STORAGE_VERSION,
+    orders: [],
+    shares: { ...DEFAULT_SHARES },
+    partnerNames: { ...DEFAULT_PARTNER_NAMES },
   }
 }
 
@@ -262,7 +260,7 @@ export function parseCakeNotesData(raw: unknown): CakeNotesData | null {
 
 function salvageStoredData(raw: unknown): CakeNotesData {
   if (!isRecord(raw)) {
-    return createDefaultData()
+    return createEmptyData()
   }
 
   return {
@@ -299,16 +297,16 @@ export function loadCakeNotes(
     return createDefaultData()
   }
 
+  // Стартовые заказы создаём только при первом запуске, когда ключа ещё нет.
   if (raw === null) {
     return createDefaultData()
   }
 
   try {
     const parsed: unknown = JSON.parse(raw)
-    const data = parseCakeNotesData(parsed) ?? salvageStoredData(parsed)
-    return withStarterOrdersIfEmpty(data)
+    return parseCakeNotesData(parsed) ?? salvageStoredData(parsed)
   } catch {
-    return createDefaultData()
+    return createEmptyData()
   }
 }
 

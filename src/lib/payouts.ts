@@ -13,7 +13,7 @@ export interface Partner {
 }
 
 export const PARTNERS: readonly Partner[] = [
-  { id: 'sister', name: 'Сестра' },
+  { id: 'sister', name: 'Калёма' },
   { id: 'aisuluu', name: 'Айсулуу' },
   { id: 'begimai', name: 'Бегимай' },
 ]
@@ -25,7 +25,7 @@ export const DEFAULT_SHARES: PayoutShares = {
 }
 
 export const DEFAULT_PARTNER_NAMES: PartnerNames = {
-  sister: 'Сестра',
+  sister: 'Калёма',
   aisuluu: 'Айсулуу',
   begimai: 'Бегимай',
 }
@@ -102,11 +102,18 @@ export function calculatePayouts(
   const totalExpenses = getTotalExpenses(roundedExpenses)
   const remainder = roundedPrice - totalExpenses
 
-  // Каждая выплата округляется отдельно по правилу Math.round.
   const payouts: PayoutAmounts = {
     sister: roundSom((remainder * shares.sister) / 100),
     aisuluu: roundSom((remainder * shares.aisuluu) / 100),
     begimai: roundSom((remainder * shares.begimai) / 100),
+  }
+
+  // Корректировка округления: при сумме долей 100% сумма выплат
+  // должна строго равняться остатку (расхождение не больше ±1 сом).
+  const sharesSum = shares.sister + shares.aisuluu + shares.begimai
+  if (Math.abs(sharesSum - SHARES_SUM) <= SHARES_SUM_EPSILON) {
+    const payoutsSum = payouts.sister + payouts.aisuluu + payouts.begimai
+    payouts.sister += remainder - payoutsSum
   }
 
   return {
