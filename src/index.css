@@ -1,0 +1,103 @@
+:root {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto,
+    Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+  --color-bg: #fbf6f1;
+  --color-surface: #ffffff;
+  --color-text: #34221e;
+  --color-text-secondary: #79645d;
+  --color-border: #ecdfd6;
+  --color-accent: #b24a63;
+  --color-accent-strong: #93364f;
+  --color-accent-soft: #fbeaee;
+  --color-shadow: 0 18px 44px rgba(83, 48, 39, 0.09);
+
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: #efe3d9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background-color: #efe3d9;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      circle at 18% 8%,
+      rgba(255, 255, 255, 0.72),
+      transparent 34rem
+    ),
+    linear-gradient(135deg, #f3e8df 0%, #eadacf 100%);
+  background-attachment: fixed;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(178, 74, 99, 0.42);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: rgba(178, 74, 99, 0.2);
+}
